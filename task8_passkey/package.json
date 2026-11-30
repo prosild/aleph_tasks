@@ -1,0 +1,23 @@
+{
+  "name": "t08-passkey",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "provision": "node scripts/provision.mjs",
+    "test": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@levischuck/tiny-cbor": "0.2.11"
+  }
+}
