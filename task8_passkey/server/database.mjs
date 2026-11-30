@@ -1,15 +1,17 @@
 import pg from 'pg';
 
-export function postgresPool(connectionString) {
+export function postgresPool(connectionString, ca) {
     const url = new URL(connectionString);
     if (!['postgres:', 'postgresql:'].includes(url.protocol) ||
-        [...url.searchParams.keys()].some(key =>
-            key.startsWith('ssl') && (key !== 'sslmode' || url.searchParams.get(key) !== 'verify-full'))) {
+        [...url.searchParams].some(([key, value]) =>
+            key.startsWith('ssl') && (key !== 'sslmode' || value !== 'verify-full'))) {
         throw new Error('Use a PostgreSQL URL with verified TLS.');
     }
+    // pg replaces the configured TLS options when the URL contains sslmode.
+    url.searchParams.delete('sslmode');
     return new pg.Pool({
-        connectionString,
-        ssl: { rejectUnauthorized: true },
+        connectionString: url.toString(),
+        ssl: { rejectUnauthorized: true, ...(ca ? { ca } : {}) },
         max: 3,
         connectionTimeoutMillis: 5000,
         idleTimeoutMillis: 10000,
