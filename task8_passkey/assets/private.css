@@ -1,0 +1,200 @@
+:root {
+  color-scheme: light;
+  --bg: #fafafa;
+  --surface: #fff;
+  --ink: #17212b;
+  --body: #354451;
+  --muted: #596978;
+  --accent: #245b6b;
+  --accent-dark: #174553;
+  --accent-soft: #edf4f5;
+  --line: #d8dfe4;
+  --line-dark: #b9c4cb;
+  --focus: #005fcc;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.72;
+  letter-spacing: -0.014em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: min(680px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+main { padding: 38px 0 56px; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2, h3 {
+  color: var(--ink);
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+}
+
+h1 { font-size: clamp(28px, 4vw, 36px); }
+h2 { font-size: 21px; }
+h3 { font-size: 17px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+#notice:not(:empty) {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.panel {
+  margin-top: 22px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.panel > p, .recovery p { margin-top: 8px; }
+.panel > button, .panel > form { margin-top: 16px; }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+
+.field {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+input, button {
+  min-height: 44px;
+  border-radius: 5px;
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line-dark);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+button {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: var(--accent-dark); }
+
+button.secondary {
+  border-color: var(--line-dark);
+  background: var(--surface);
+  color: var(--accent);
+}
+
+button.secondary:hover { background: var(--accent-soft); }
+
+button:disabled, button[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.account, .passkey {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.account {
+  margin-top: 16px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.account button, .passkey button { flex-shrink: 0; }
+
+.data-list {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-list li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.material-body {
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+
+.passkey time {
+  display: block;
+  margin-top: 3px;
+}
+
+.hint, time, .recovery p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.recovery {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.recovery h2 { font-size: 17px; }
+
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 32px); }
+  main { padding-top: 26px; }
+  .panel { padding: 16px; }
+}
