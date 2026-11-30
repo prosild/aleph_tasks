@@ -110,10 +110,10 @@ function hasPasskeySupport(mode) {
 
 function explainPasskeyError(error, fallback) {
   if (error.name === "NotAllowedError" || error.name === "AbortError") {
-    return "패스키 요청을 취소했거나 완료하지 않았습니다. 다시 시도할 수 있습니다.";
+    return "패스키 요청을 취소했거나 완료하지 않았습니다. 계속하려면 버튼을 다시 누르고 기기 인증을 마쳐 주세요.";
   }
   if (error.name === "InvalidStateError") {
-    return "이 인증기에 등록된 패스키가 있을 수 있습니다. 다른 기기나 보안 키로 시도해 주세요.";
+    return "이 저장 위치에 이미 등록된 패스키가 있을 수 있습니다. 다른 저장 위치, 기기 또는 보안 키를 선택해 다시 시도해 주세요.";
   }
   return fallback;
 }
@@ -228,6 +228,7 @@ byId("login-button").addEventListener("click", () => {
 
 function registerPasskey(event, input, first) {
   event.preventDefault();
+  let registered = false;
   run(async (signal) => {
     if (!hasPasskeySupport("register")) {
       setNotice("이 환경에서는 패스키를 등록할 수 없습니다. 최신 브라우저에서 HTTPS 주소로 열어 주세요.");
@@ -244,11 +245,12 @@ function registerPasskey(event, input, first) {
       input.focus();
       return;
     }
-    setNotice("패스키를 저장할 기기나 보안 키를 선택해 주세요.");
+    setNotice("브라우저가 보여 주는 저장 위치를 확인하고 기기 인증을 마쳐 주세요.");
     const data = first ? { name, inviteToken } : { name };
     const { flowId, options } = await request("register-options", signal, data);
     const response = await passkeyResponse("register", options, signal);
     await request("register-verify", signal, { flowId, response });
+    registered = true;
     if (first) {
       inviteToken = "";
       inviteForm.reset();
@@ -264,9 +266,13 @@ function registerPasskey(event, input, first) {
       showSignedOut(sessionExpired, true);
       return;
     }
-    const fallback = first && error instanceof ApiError
-      ? "패스키를 등록하지 못했습니다. 초대 링크가 만료되었거나 이미 사용되었는지 확인해 주세요."
-      : "패스키를 등록하지 못했습니다. 다시 시도해 주세요.";
+    if (registered) {
+      setNotice("패스키를 추가했습니다. 목록을 확인하려면 이 화면을 새로고침해 주세요.");
+      return;
+    }
+    const fallback = first && isUnauthorized(error)
+      ? "등록을 확인하지 못했습니다. 이미 등록했다면 새로고침한 뒤 로그인하세요. 링크가 만료됐다면 새 링크를 요청하세요."
+      : "패스키 등록을 완료하지 못했습니다. 다시 시도하고 같은 문제가 계속되면 운영자에게 문의하세요.";
     setNotice(explainPasskeyError(error, fallback));
   });
 }

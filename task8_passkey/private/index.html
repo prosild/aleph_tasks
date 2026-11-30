@@ -25,17 +25,21 @@
       <h2 id="login-title" tabindex="-1">패스키 로그인</h2>
       <p>등록한 패스키로 로그인하면 내 자료를 볼 수 있습니다.</p>
       <button id="login-button" type="button">패스키로 로그인</button>
+      <p class="hint">처음이라면 운영자가 보낸 등록 링크를 열어 주세요. 첫 패스키를 본인 계정에 연결하는 일회용 링크이며, 발급 후 30분 동안 유효합니다.</p>
     </section>
 
     <section id="invite" class="panel" aria-labelledby="invite-title" hidden>
       <h2 id="invite-title" tabindex="-1">첫 패스키 등록</h2>
-      <p>등록할 기기나 보안 키를 알아볼 수 있는 이름을 지어 주세요.</p>
-      <form id="invite-form">
-        <div class="field">
-          <label for="invite-name">패스키 이름</label>
-          <input id="invite-name" type="text" required autocomplete="off" aria-describedby="invite-name-hint">
-          <p id="invite-name-hint" class="hint">최대 64자</p>
-        </div>
+      <ol class="registration-steps">
+        <li>이름을 입력하고 <strong>패스키 등록</strong>을 누르세요.</li>
+        <li>브라우저 안내에서 저장 위치를 선택하고 기기 인증을 완료하세요.</li>
+        <li>완료 안내가 나오면 <strong>패스키로 로그인</strong>을 누르세요.</li>
+      </ol>
+      <p class="hint">이 등록 링크는 발급 후 30분 동안 유효합니다.</p>
+      <form id="invite-form" class="passkey-form">
+        <label for="invite-name">패스키 이름</label>
+        <input id="invite-name" type="text" required autocomplete="off" aria-describedby="invite-name-hint">
+        <p id="invite-name-hint" class="hint">내 노트북이나 휴대폰처럼 알아보기 쉽게 적으세요. 최대 64자.</p>
         <button type="submit">패스키 등록</button>
       </form>
     </section>
@@ -54,13 +58,11 @@
       <section class="panel" aria-labelledby="passkeys-title">
         <h2 id="passkeys-title" tabindex="-1">내 패스키</h2>
         <ul id="passkeys" class="data-list"></ul>
-        <p class="hint">마지막 패스키는 삭제할 수 없습니다. 두 번째 패스키를 추가할 때는 기존 패스키가 없는 기기나 보안 키를 사용하세요.</p>
-        <form id="add-form">
-          <div class="field">
-            <label for="add-name">패스키 이름</label>
-            <input id="add-name" type="text" required autocomplete="off" aria-describedby="add-name-hint">
-            <p id="add-name-hint" class="hint">최대 64자</p>
-          </div>
+        <p class="hint">마지막 패스키는 삭제할 수 없습니다. 예비 패스키는 기존 패스키와 다른 저장 위치, 기기 또는 보안 키에 등록하세요.</p>
+        <form id="add-form" class="passkey-form">
+          <label for="add-name">패스키 이름</label>
+          <input id="add-name" type="text" required autocomplete="off" aria-describedby="add-name-hint">
+          <p id="add-name-hint" class="hint">최대 64자</p>
           <button type="submit">패스키 추가</button>
         </form>
       </section>
