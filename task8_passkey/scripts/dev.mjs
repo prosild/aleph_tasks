@@ -4,7 +4,8 @@ import { createReadStream } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { appConfig } from '../server/config.mjs';
 import { createHandler } from '../server/http.mjs';
-import { seedFixtures, writeInviteFile } from './seed.mjs';
+import { writeInviteFile } from './provision-data.mjs';
+import { seedFixtures } from './seed.mjs';
 import { contentType, publicPath, staticFile } from './static-files.mjs';
 
 const port = Number(process.env.T08_PORT ?? 4178);

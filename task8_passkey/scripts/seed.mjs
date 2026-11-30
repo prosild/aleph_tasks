@@ -1,8 +1,4 @@
-import { realpath, writeFile } from 'node:fs/promises';
-import { basename, dirname, isAbsolute, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { INVITE_SECONDS, randomToken, tokenHash } from '../server/config.mjs';
-import { first, lockAccount } from '../server/database.mjs';
+import { provisionFixtures } from './provision-data.mjs';
 
 const fixtures = [
     {
@@ -25,41 +21,9 @@ const fixtures = [
     },
 ];
 
-export async function seedFixtures(db, origin) {
-    return db.transaction(async tx => {
-        const invites = [];
-        for (const { id, displayName, materials } of fixtures) {
-            await lockAccount(tx, id);
-            await tx.query(
-                'INSERT INTO t08_private.accounts (id, display_name) VALUES ($1, $2) ON CONFLICT (id) DO NOTHING',
-                [id, displayName]);
-            for (const [materialId, title, body] of materials) {
-                await tx.query(
-                    `INSERT INTO t08_private.materials (id, account_id, title, body)
-                     VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING`,
-                    [materialId, id, title, body]);
-            }
-
-            if (await first(tx, 'SELECT id FROM t08_private.passkeys WHERE account_id = $1 LIMIT 1', [id])) continue;
-            const token = randomToken();
-            await tx.query(
-                `INSERT INTO t08_private.invites (token_hash, account_id, expires_at)
-                 VALUES ($1, $2, clock_timestamp() + $3 * interval '1 second')
-                 ON CONFLICT (account_id) DO UPDATE
-                 SET token_hash = EXCLUDED.token_hash, expires_at = EXCLUDED.expires_at`,
-                [tokenHash(token), id, INVITE_SECONDS]);
-            invites.push({ account: { id, displayName }, url: origin + '/private/#enroll=' + token });
-        }
-        return invites;
-    });
-}
-
-export async function writeInviteFile(path, invites) {
-    const message = 'Set an absolute invite file path outside the app directory.';
-    if (!isAbsolute(path)) throw new Error(message);
-    const project = await realpath(fileURLToPath(new URL('../', import.meta.url)));
-    const destination = join(await realpath(dirname(path)), basename(path));
-    const fromProject = relative(project, destination);
-    if (!(isAbsolute(fromProject) || /^\.\.(?:[\\/]|$)/.test(fromProject))) throw new Error(message);
-    await writeFile(destination, JSON.stringify(invites, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+export function seedFixtures(db, origin) {
+    return provisionFixtures(db, origin, fixtures.map(({ materials, ...account }) => ({
+        ...account,
+        materials: materials.map(([id, title, body]) => ({ id, title, body })),
+    })));
 }

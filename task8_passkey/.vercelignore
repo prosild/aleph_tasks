@@ -6,4 +6,5 @@ db/
 server/*.test.mjs
 scripts/dev.mjs
 scripts/provision.mjs
+scripts/provision-data.mjs
 scripts/seed.mjs
