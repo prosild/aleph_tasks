@@ -239,6 +239,11 @@ function registerPasskey(event, input, first) {
       input.focus();
       return;
     }
+    if ([...name].length > 64) {
+      setNotice("패스키 이름은 64자 이내로 입력해 주세요.");
+      input.focus();
+      return;
+    }
     setNotice("패스키를 저장할 기기나 보안 키를 선택해 주세요.");
     const data = first ? { name, inviteToken } : { name };
     const { flowId, options } = await request("register-options", signal, data);

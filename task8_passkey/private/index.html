@@ -33,7 +33,8 @@
       <form id="invite-form">
         <div class="field">
           <label for="invite-name">패스키 이름</label>
-          <input id="invite-name" type="text" required autocomplete="off">
+          <input id="invite-name" type="text" required autocomplete="off" aria-describedby="invite-name-hint">
+          <p id="invite-name-hint" class="hint">최대 64자</p>
         </div>
         <button type="submit">패스키 등록</button>
       </form>
@@ -57,7 +58,8 @@
         <form id="add-form">
           <div class="field">
             <label for="add-name">패스키 이름</label>
-            <input id="add-name" type="text" required autocomplete="off">
+            <input id="add-name" type="text" required autocomplete="off" aria-describedby="add-name-hint">
+            <p id="add-name-hint" class="hint">최대 64자</p>
           </div>
           <button type="submit">패스키 추가</button>
         </form>
